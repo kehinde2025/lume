@@ -6,6 +6,15 @@ export const metadata: Metadata = {
   title: 'LUMÉ SKIN — Nature knows your skin',
   description: 'Thoughtfully crafted botanical skincare, made to nourish your skin and celebrate your natural glow.',
   generator: 'v0.app',
+  icons: {
+    icon: [
+      { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
+      { url: '/icon-dark-32x32.png', media: '(prefers-color-scheme: dark)' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
+    ],
+    apple: '',
+  },
+}
   
 
 export const viewport: Viewport = {
