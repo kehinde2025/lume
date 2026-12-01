@@ -115,8 +115,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .product-category { text-transform: uppercase; font-size: 8px; letter-spacing: .15em; color: #76805f; font-weight: 700; }
 .product-info h3 { font-family: Georgia,serif; font-size: 15px; margin: 4px 0; font-weight: 600; }
 .product-desc { font-size: 10px; color: #717365; margin: 0 0 9px; }
-.rating { color: #d58b27; font-size: 11px; }
-.rating > span:first-child { font-size: 13px; }
+.rating { color: #d58b27; font-size: 11px; display: flex; align-items: center; gap: 3px; }
+.rating svg { flex: 0 0 auto; }
 .review-count { color: #888779; font-size: 10px; }
 .product-bottom { border-top: 1px solid #dedbcc; padding-top: 10px; margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .product-bottom > strong { font-family: Georgia,serif; font-size: 14px; white-space: nowrap; }
@@ -160,8 +160,9 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .review-card { background: #faf8ef; border-radius: 12px; padding: 16px 12px; display: flex; align-items: flex-start; gap: 10px; box-shadow: 0 4px 16px rgba(51,58,33,.05); min-height: 105px; }
 .review-avatar { width: 36px; height: 36px; flex: 0 0 auto; border-radius: 50%; display: grid; place-items: center; background: #d8c6a2; color: #334128; font-family: Georgia,serif; font-weight: 700; font-size: 10px; }
 .review-quote { font-family: Georgia,serif; font-size: 11px; line-height: 1.5; margin: 0 0 9px; }
-.review-stars { color: #d98a23; font-size: 11px; letter-spacing: 1px; white-space: nowrap; }
-.review-stars span { color: #293227; font-size: 9px; letter-spacing: 0; }
+.review-stars { display: flex; align-items: center; gap: 6px; color: #293227; font-size: 9px; white-space: nowrap; }
+.review-star-icons { display: inline-flex; gap: 1px; color: #d98a23; }
+.review-star-icons svg { flex: 0 0 auto; }
 
 .newsletter { padding: 25px 7%; display: flex; align-items: center; justify-content: center; gap: 22px; color: white; background: linear-gradient(100deg,#1b341c,#29482a 55%,#1b341c); }
 .newsletter-icon { width: 46px; height: 46px; border-radius: 50%; border: 1px solid #9aaf75; display: grid; place-items: center; color: #c7d99b; }
@@ -297,7 +298,6 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   .philosophy-photo { min-height: 265px; max-height: 340px; }
   .philosophy-photo img { min-height: 265px; object-position: center 38%; }
   .philosophy-copy { max-width: none; padding: 29px 8% 23px; }
-  .philosophy-copy h2 br { display: none; }
   .philosophy-copy p { max-width: 470px; }
   .promise-list { padding: 6px 7% 29px; grid-template-columns: repeat(4,1fr); gap: 8px; }
   .promise-list > div { font-size: 9px; }
@@ -310,7 +310,6 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   .ingredient-card h3 { font-size: 11px; }
   .ingredient-card p { font-size: 8px; }
   .reviews-section { grid-template-columns: 1fr; gap: 18px; padding: 31px 5%; }
-  .reviews-intro h2 br { display: none; }
   .reviews-intro h2 { font-size: 25px; }
   .review-grid { grid-template-columns: 1fr; gap: 9px; }
   .review-card { min-height: auto; padding: 13px; }

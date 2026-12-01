@@ -25,7 +25,7 @@ function CategorySection({ selected, onSelect }) {
 }
 
 function ProductCard({ product, onAdd }) {
-  return <article className="product-card"><div className="product-image-wrap"><img src={product.image} alt={product.name} loading="lazy" />{product.badge && <span className="product-badge">{product.badge}</span>}<button className="quick-add" aria-label={`Add ${product.name} to bag`} onClick={() => onAdd(product)}><Plus size={18} /></button></div><div className="product-info"><span className="product-category">{product.category}</span><h3>{product.name}</h3><p className="product-desc">{product.description}</p><div className="rating"><span>★</span> {product.rating} <span className="review-count">({product.reviews} reviews)</span></div><div className="product-bottom"><strong>{formatNaira(product.price)}</strong><button className="add-button" onClick={() => onAdd(product)}><ShoppingBag size={15} /> Add to bag</button></div></div></article>
+  return <article className="product-card"><div className="product-image-wrap"><img src={product.image} alt={product.name} loading="lazy" />{product.badge && <span className="product-badge">{product.badge}</span>}<button className="quick-add" aria-label={`Add ${product.name} to bag`} onClick={() => onAdd(product)}><Plus size={18} /></button></div><div className="product-info"><span className="product-category">{product.category}</span><h3>{product.name}</h3><p className="product-desc">{product.description}</p><div className="rating"><Star size={12} fill="currentColor" /> {product.rating} <span className="review-count">({product.reviews} reviews)</span></div><div className="product-bottom"><strong>{formatNaira(product.price)}</strong><button className="add-button" onClick={() => onAdd(product)}><ShoppingBag size={15} /> Add to bag</button></div></div></article>
 }
 
 function ProductSection({ selected, onSelect, query, onAdd }) {
@@ -38,19 +38,19 @@ function PhilosophySection() {
 }
 
 const ingredients = [
-  { name: 'Aloe vera', note: 'Soothes & heals', image: 'https://images.unsplash.com/photo-1596547609652-9cf5d8d5c5e5?auto=format&fit=crop&w=400&q=85' },
-  { name: 'Green tea', note: 'Protects & renews', image: 'https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=400&q=85' },
-  { name: 'Shea butter', note: 'Nourishes & softens', image: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=400&q=85' },
-  { name: 'Chamomile', note: 'Calms & balances', image: 'https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=400&q=85' },
+  { name: 'Aloe vera', note: 'Soothes & heals', image: '/ingredient-aloe.png' },
+  { name: 'Green tea', note: 'Protects & renews', image: '/ingredient-greentea.png' },
+  { name: 'Shea butter', note: 'Nourishes & softens', image: '/ingredient-shea.png' },
+  { name: 'Chamomile', note: 'Calms & balances', image: '/ingredient-chamomile.png' },
 ]
-function IngredientsSection() { return <section className="ingredients-section" id="ingredients"><div className="ingredient-intro"><span className="mini-label">NATURE&apos;S INGREDIENTS</span><h2>Powered by nature.</h2><p>From aloe vera to green tea, our formulas are rich in nature&apos;s best ingredients.</p><a className="ingredient-link" href="#shop">Explore ingredients <ArrowRight size={15} /></a></div><div className="ingredient-grid">{ingredients.map((item) => <article className="ingredient-card" key={item.name}><img src={item.image} alt={item.name} loading="lazy" /><h3>{item.name}</h3><p>{item.note}</p></article>)}</div><div className="ingredient-leaves" aria-hidden="true">✳</div></section> }
+function IngredientsSection() { return <section className="ingredients-section" id="ingredients"><div className="ingredient-intro"><span className="mini-label">NATURE&apos;S INGREDIENTS</span><h2>Powered by nature.</h2><p>From aloe vera to green tea, our formulas are rich in nature&apos;s best ingredients.</p><a className="ingredient-link" href="#shop">Explore ingredients <ArrowRight size={15} /></a></div><div className="ingredient-grid">{ingredients.map((item) => <article className="ingredient-card" key={item.name}><img src={item.image} alt={item.name} loading="eager" /><h3>{item.name}</h3><p>{item.note}</p></article>)}</div><div className="ingredient-leaves" aria-hidden="true">✳</div></section> }
 
 const reviews = [
   { name: 'Sarah M.', quote: 'LUMÉ SKIN is amazing! My skin has never looked better. Highly recommended!', initials: 'SM' },
   { name: 'Chisom A.', quote: 'Natural, effective and gentle. Finally, a skincare brand I trust.', initials: 'CA' },
   { name: 'David K.', quote: 'Excellent products and fast delivery. My skin loves it!', initials: 'DK' },
 ]
-function ReviewsSection() { return <section className="reviews-section" id="reviews"><div className="reviews-intro"><span className="mini-label">CUSTOMER REVIEWS</span><h2>Real people.<br />Real glow.</h2><p>See what our customers have to say about LUMÉ SKIN.</p></div><div className="review-grid">{reviews.map((review) => <article className="review-card" key={review.name}><span className="review-avatar" aria-hidden="true">{review.initials}</span><div><p className="review-quote">“{review.quote}”</p><div className="review-stars" aria-label="5 out of 5 stars">★★★★★ <span>— {review.name}</span></div></div></article>)}</div></section> }
+function ReviewsSection() { return <section className="reviews-section" id="reviews"><div className="reviews-intro"><span className="mini-label">CUSTOMER REVIEWS</span><h2>Real people.<br />Real glow.</h2><p>See what our customers have to say about LUMÉ SKIN.</p></div><div className="review-grid">{reviews.map((review) => <article className="review-card" key={review.name}><span className="review-avatar" aria-hidden="true">{review.initials}</span><div><p className="review-quote">“{review.quote}”</p><div className="review-stars" aria-label="5 out of 5 stars"><span className="review-star-icons">{Array.from({ length: 5 }, (_, index) => <Star key={index} size={11} fill="currentColor" />)}</span><span>— {review.name}</span></div></div></article>)}</div></section> }
 
 function NewsletterSection() {
   const [email, setEmail] = useState('')
