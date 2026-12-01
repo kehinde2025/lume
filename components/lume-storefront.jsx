@@ -46,7 +46,7 @@ const ingredients = [
   { name: 'Shea butter', note: 'Nourishes & softens', image: '/ingredient-shea.png' },
   { name: 'Chamomile', note: 'Calms & balances', image: '/ingredient-chamomile.png' },
 ]
-function IngredientsSection() { return <section className="ingredients-section" id="ingredients"><div className="ingredient-intro"><span className="mini-label">NATURE&apos;S INGREDIENTS</span><h2>Powered by nature.</h2><p>From aloe vera to green tea, our formulas are rich in nature&apos;s best ingredients.</p><a className="ingredient-link" href="#shop">Explore ingredients <ArrowRight size={15} /></a></div><div className="ingredient-grid">{ingredients.map((item) => <article className="ingredient-card" key={item.name}><img src={item.image} alt={item.name} loading="eager" /><h3>{item.name}</h3><p>{item.note}</p></article>)}</div><div className="ingredient-leaves" aria-hidden="true">✳</div></section> }
+function IngredientsSection() { return <section className="ingredients-section" id="ingredients"><div className="ingredient-intro"><span className="mini-label">NATURE&apos;S INGREDIENTS</span><h2>Powered by nature.</h2><p>From aloe vera to green tea, our formulas are rich in nature&apos;s best ingredients.</p><a className="ingredient-link" href="#shop">Explore ingredients <ArrowRight size={15} /></a></div><div className="ingredient-grid">{ingredients.map((item) => <article className="ingredient-card" key={item.name}><img src={item.image} alt={item.name} loading="eager" /><h3>{item.name}</h3><p>{item.note}</p></article>)}</div></section> }
 
 const reviews = [
   { name: 'Sarah M.', quote: 'LUMÉ SKIN is amazing! My skin has never looked better. Highly recommended!', initials: 'SM' },

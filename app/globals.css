@@ -152,7 +152,6 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .ingredient-card img { width: clamp(78px,9vw,112px); aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 1px solid rgba(255,255,255,.8); }
 .ingredient-card h3 { font: 600 13px Georgia,serif; margin: 9px 0 3px; text-transform: capitalize; }
 .ingredient-card p { color: rgba(255,255,255,.75); font-size: 10px; margin: 0; }
-.ingredient-leaves { position: absolute; right: 3%; bottom: -48px; color: rgba(178,204,132,.18); font-size: 130px; }
 
 .reviews-section { display: grid; grid-template-columns: .86fr 2fr; align-items: center; gap: 35px; background: #f5f2e8; padding: 34px 6%; }
 .reviews-intro .mini-label { color: #72834f; }
