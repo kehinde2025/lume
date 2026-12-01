@@ -70,14 +70,15 @@ function CartDrawer({ cart, onClose, onChange, onRemove, onCheckout }) {
 
 export default function LumeStorefront() {
   const [cart, setCart] = useState([])
+  const [cartReady, setCartReady] = useState(false)
   const [cartOpen, setCartOpen] = useState(false)
   const [selected, setSelected] = useState('')
   const [query, setQuery] = useState('')
   const [toast, setToast] = useState('')
   const [checkoutOpen, setCheckoutOpen] = useState(false)
   const cartCount = useMemo(() => cart.reduce((total, item) => total + item.quantity, 0), [cart])
-  useEffect(() => { try { const saved = JSON.parse(window.localStorage.getItem('lume-skin-cart') || '[]'); if (Array.isArray(saved)) setCart(saved.filter((item) => products.some((product) => product.id === item.id) && Number.isInteger(item.quantity) && item.quantity > 0)) } catch { setCart([]) } }, [])
-  useEffect(() => { window.localStorage.setItem('lume-skin-cart', JSON.stringify(cart)) }, [cart])
+  useEffect(() => { try { const saved = JSON.parse(window.localStorage.getItem('lume-skin-cart') || '[]'); if (Array.isArray(saved)) setCart(saved.filter((item) => products.some((product) => product.id === item.id) && Number.isInteger(item.quantity) && item.quantity > 0)) } catch { setCart([]) } finally { setCartReady(true) } }, [])
+  useEffect(() => { if (cartReady) window.localStorage.setItem('lume-skin-cart', JSON.stringify(cart)) }, [cart, cartReady])
   useEffect(() => { if (!toast) return undefined; const timeout = window.setTimeout(() => setToast(''), 2500); return () => window.clearTimeout(timeout) }, [toast])
   useEffect(() => { document.body.classList.toggle('drawer-open', cartOpen || checkoutOpen); return () => document.body.classList.remove('drawer-open') }, [cartOpen, checkoutOpen])
   function addToCart(product) { setCart((current) => { const match = current.find((item) => item.id === product.id); return match ? current.map((item) => item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item) : [...current, { ...product, quantity: 1 }] }); setToast(`${product.name} added to your bag`) }
