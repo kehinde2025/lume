@@ -76,7 +76,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .button-lime { background: #729540; color: white; }
 .button-lime:hover { background: #829f4e; }
 .button-ghost { background: transparent; color: white; border: 1px solid rgba(255,255,255,.75); }
-.play-mark { font-size: 9px; border-radius: 50%; width: 16px; height: 16px; display: grid; place-items: center; background: white; color: #294b35; padding-left: 1px; }
+.play-mark { border-radius: 50%; width: 16px; height: 16px; display: grid; place-items: center; background: white; color: #294b35; flex: 0 0 auto; }
+.play-mark svg { display: block; }
 .hero-scroll { position: absolute; z-index: 2; bottom: 22px; right: 6%; display: flex; gap: 8px; align-items: center; color: rgba(255,255,255,.8); text-transform: uppercase; letter-spacing: .15em; font-size: 9px; }
 
 .category-section { background: #f5f2e8; padding: 29px 6% 34px; }
